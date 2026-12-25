@@ -16,7 +16,7 @@
 
 ## 安装与启动
 
-准备一只飞智八爪鱼。将 `ForzaIndependent.exe` 和 [rules.json](./rules.json) 放在同一个目录。
+准备一只飞智八爪鱼。下载[程序压缩包](https://github.com/user-attachments/files/36842478/ForzaIndependent-Windows-v1.0.0.zip)并解压将 `ForzaIndependent.exe` 和 [rules.json](./rules.json) 放在同一个目录。
 
 1. **启动飞智空间站,并打开地平线6的自适应扳机** 连接手柄，确认空间站已识别设备，开启《地平线 6》的自适应扳机适配,初次使用需要按弹出的提示完成操作。启动游戏并保持空间站运行，让它监听默认的 UDP 端口 `7878`。
  ![alt text](./assets/Image_01.png)
