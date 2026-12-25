@@ -1,0 +1,54 @@
+{
+  "defaults": {
+    "left":  {"mode": 0, "params": [0, 1, 0, 0]},
+    "right": {"mode": 0, "params": [0, 1, 0, 0]}
+  },
+  "actions": [
+    {
+      "name": "换挡",
+      "duration": 0.05,
+      "trigger": {"side": "right", "mode": 3, "params": [150, 150, 1, 0]},
+      "condition": "and",
+      "filters": [
+        {"key": "Gear", "changed": true},
+        {"key": "Accelerator", "op": ">", "value": "120"}
+      ]
+    },
+    {
+      "name": "手动档倒车",
+      "trigger": {"side": "right", "mode": 0, "params": [0, 1, 55, 30]},
+      "condition": "and",
+      "filters": [
+        {"key": "Gear", "op": "=", "value": "0"},
+        {"key": "MinSlip", "op": "<", "value": "-1"}
+      ]
+    },
+    {
+      "name": "自动档倒车",
+      "trigger": {"side": "left", "mode": 0, "params": [0, 1, 55, 30]},
+      "condition": "and",
+      "filters": [
+        {"key": "Gear", "op": "=", "value": "0"},
+        {"key": "MinSlip", "op": "<", "value": "-1"}
+      ]
+    },
+    {
+      "name": "刹车时失去抓地力",
+      "trigger": {"side": "left", "mode": 0, "params": [0, 1, 1, 40]},
+      "condition": "and",
+      "filters": [
+        {"key": "Brake", "op": ">", "value": "1"},
+        {"key": "MinSlip", "op": "<", "value": "-1.0"}
+      ]
+    },
+    {
+      "name": "加速时失去抓地力",
+      "trigger": {"side": "right", "mode": 0, "params": [0, 1, 1, 30]},
+      "condition": "and",
+      "filters": [
+        {"key": "Accelerator", "op": ">", "value": "1"},
+        {"key": "MaxAbsSlip", "op": ">", "value": "1.0"}
+      ]
+    }
+  ]
+}
